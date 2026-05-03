@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Κυκλάδες | Fine Dining — Μύκονος</title>
+
+  <!-- ui-ux-pro-max recommended: Playfair Display SC + Karla for restaurants -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display+SC:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       UI PRO MAX DESIGN TOKENS
+       Color: Luxury/Premium Brand palette
+       #1C1917 primary · #A16207 gold · #FAFAF9 background
+       Style: Storytelling-Driven + Trust & Authority
+       Typography: Playfair Display SC + Karla
+    ═══════════════════════════════════════════════════════ */
+    :root {
+      --primary:    #1C1917;
+      --secondary:  #44403C;
+      --accent:     #A16207;
+      --accent-lt:  #CA8A04;
+      --accent-bg:  #FEF9EE;
+      --bg:         #FAFAF9;
+      --bg-alt:     #F5F0E8;
+      --card:       #FFFFFF;
+      --muted:      #78716C;
+      --border:     #D6D3D1;
+      --dark:       #0C0A09;
+
+      /* Storytelling-Driven variables */
+      --section-min-height: 100vh;
+      --reveal-duration: 600ms;
+      --narrative-font: 'Playfair Display', serif;
+      --chapter-spacing: 8rem;
+      --parallax-speed: 0.5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+      overflow-x: hidden;
+    }
+
+    /* Trust & Authority badge height from design system */
+    .badge { height: 48px; }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    /* ─── SCROLL REVEAL (Storytelling-Driven) ─── */
+    /* reveal-duration: 600ms per design system */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--reveal-duration) ease, transform var(--reveal-duration) ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity: 0; transform: translateX(-32px); transition: opacity var(--reveal-duration) ease, transform var(--reveal-duration) ease; }
+    .reveal-right { opacity: 0; transform: translateX(32px);  transition: opacity var(--reveal-duration) ease, transform var(--reveal-duration) ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(12, 10, 9, 0.97);
+      box-shadow: 0 1px 0 rgba(161,98,7,0.25);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent-lt); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-lt); }
+    .nav-cta {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--accent-lt);
+      border: 1px solid var(--accent);
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: #fff; }
+
+    /* ─── LANGUAGE TOGGLE ─── */
+    .lang-toggle {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.45);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+    }
+    .lang-toggle:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+    .lang-toggle.en-active { color: var(--accent-lt); border-color: var(--accent); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: #fff; }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(12,10,9,0.98);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-overlay.open { display: flex; }
+    .mobile-overlay a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .mobile-overlay a:hover { color: var(--accent-lt); }
+
+    /* ─── CHAPTER 0 — HERO ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(12,10,9,0.3) 0%, rgba(12,10,9,0.55) 55%, rgba(12,10,9,0.92) 100%),
+        url('https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=1800&q=85') center 40% / cover no-repeat;
+      animation: heroZoom 14s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.0); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+      padding: 0 2rem;
+      animation: heroFade 1.2s ease-out 0.4s both;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent-lt);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before, .hero-tag::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+    .hero-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      color: #fff;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2.75rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-gold {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      transition: background 0.22s, transform 0.15s;
+    }
+    .btn-gold:hover { background: var(--accent-lt); transform: translateY(-2px); }
+    .btn-ghost {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      transition: border-color 0.22s, color 0.22s;
+    }
+    .btn-ghost:hover { border-color: var(--accent-lt); color: var(--accent-lt); }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: heroFade 1s ease-out 1.8s both;
+    }
+    .scroll-cue span {
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .scroll-cue-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(161,98,7,0.7), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* ─── TRUST STRIP (Trust & Authority style) ─── */
+    .trust-strip {
+      background: var(--primary);
+      border-bottom: 1px solid rgba(161,98,7,0.2);
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .trust-icon {
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(161,98,7,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-item p {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lt);
+      font-weight: 500;
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+    .trust-sep { width: 1px; height: 28px; background: rgba(161,98,7,0.2); }
+
+    /* ─── SECTION ANATOMY ─── */
+    .section-label {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .display-heading {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.12;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .narrative-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+    .narrative-heading em { font-style: italic; color: var(--accent); }
+
+    .body-text {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    /* ─── CHAPTER 1 — STORY / ABOUT ─── */
+    .chapter-about {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--bg);
+    }
+    .chapter-about-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: center;
+    }
+    .about-text-block { display: flex; flex-direction: column; }
+    .about-text-block .narrative-heading { margin-bottom: 1.75rem; }
+    .about-text-block .body-text { margin-bottom: 1.25rem; }
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      font-weight: 500;
+    }
+
+    .about-image-stack {
+      position: relative;
+      height: 540px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0; right: 0;
+      width: 82%;
+      height: 78%;
+      object-fit: cover;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 54%;
+      height: 52%;
+      object-fit: cover;
+      border: 6px solid var(--bg);
+    }
+    .since-badge {
+      position: absolute;
+      top: 50%;
+      left: 38%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 8px 32px rgba(161,98,7,0.35);
+    }
+    .since-badge span:first-child {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+    .since-badge span:last-child {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.55rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    /* ─── CHAPTER 2 — JOURNEY / EXPERIENCE ─── */
+    .chapter-experience {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-experience::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1800&q=50') center / cover no-repeat;
+      opacity: 0.06;
+    }
+    .chapter-experience-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .experience-text .section-label { color: var(--accent-lt); }
+    .experience-text .section-label::before { background: var(--accent-lt); }
+    .experience-text .narrative-heading { color: #fff; }
+    .experience-text .narrative-heading em { color: var(--accent-lt); }
+    .experience-text .body-text { color: rgba(255,255,255,0.45); }
+
+    .features {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+    }
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .experience-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .experience-gallery img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .experience-gallery img:first-child { height: 320px; grid-row: span 2; }
+    .experience-gallery img:not(:first-child) { height: 156px; }
+
+    /* ─── CHAPTER 3 — MENU ─── */
+    .chapter-menu {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--bg-alt);
+    }
+    .chapter-menu-inner { max-width: 1140px; margin: 0 auto; }
+    .menu-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .qr-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.85rem 1.2rem;
+      border: 1px solid rgba(161,98,7,0.3);
+      background: var(--card);
+    }
+    .qr-box {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qr-text strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .qr-text span {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .menu-tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: none;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 0.6rem 1.5rem;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--primary); border-color: var(--border); }
+    .tab-btn.active { color: var(--primary); background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+    }
+    .menu-card {
+      background: var(--card);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: var(--bg); }
+    .menu-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .menu-item-name {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.05rem;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+    .menu-item-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .menu-item-desc {
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .menu-tag {
+      display: inline-block;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(161,98,7,0.08);
+      padding: 0.2rem 0.65rem;
+      align-self: flex-start;
+    }
+
+    /* ─── CHAPTER 4 — TESTIMONIALS ─── */
+    .chapter-reviews {
+      padding: 6rem 2rem;
+      background: var(--bg);
+    }
+    .chapter-reviews-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+    }
+    .review-card {
+      background: var(--card);
+      padding: 2.25rem;
+    }
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+    .review-stars svg { width: 13px; height: 13px; fill: var(--accent-lt); }
+    .review-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--primary);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .review-author {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .review-source {
+      font-size: 0.67rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* ─── CHAPTER 5 — CLIMAX CTA / BOOKING ─── */
+    .chapter-booking {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-booking::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=1600&q=50') center / cover no-repeat;
+      opacity: 0.05;
+    }
+    .booking-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .booking-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .booking-header .section-label {
+      justify-content: center;
+      color: var(--accent-lt);
+    }
+    .booking-header .section-label::before { background: var(--accent-lt); }
+    .booking-header h2 {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .booking-header p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    .booking-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.45rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.85);
+      padding: 0.85rem 1rem;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      outline: none;
+      border-radius: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.22s, background 0.22s;
+    }
+    .form-group select { background-color: #1a1512; }
+    .form-group select option { background: #1a1512; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.18); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(161,98,7,0.06);
+    }
+    .form-group textarea { resize: none; }
+
+    .btn-book {
+      width: 100%;
+      margin-top: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 1.1rem;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: background 0.22s, transform 0.15s;
+    }
+    .btn-book:hover { background: var(--accent-lt); transform: translateY(-2px); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.04em;
+    }
+
+    #booking-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      border: 1px solid rgba(161,98,7,0.3);
+      background: rgba(161,98,7,0.05);
+    }
+    .success-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    #booking-success h3 {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    #booking-success p { font-size: 0.85rem; color: rgba(255,255,255,0.35); font-weight: 300; }
+
+    /* ─── CONTACT ─── */
+    .chapter-contact {
+      padding: 6rem 2rem;
+      background: var(--bg-alt);
+    }
+    .chapter-contact-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+    .contact-block .contact-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(161,98,7,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+    }
+    .contact-block h4 {
+      font-family: 'Karla', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .contact-block p, .contact-block a {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      text-decoration: none;
+    }
+    .contact-block a:hover { color: var(--accent); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--primary);
+      border-top: 1px solid rgba(161,98,7,0.15);
+      padding: 2.5rem 3rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-logo span { color: var(--accent-lt); }
+    .footer-meta {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+      text-align: right;
+      line-height: 1.7;
+    }
+    .footer-meta a { color: var(--accent); text-decoration: none; }
+    .footer-meta a:hover { color: var(--accent-lt); }
+
+    /* ─── CHAPTER — BAR ─── */
+    .chapter-bar {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1800&q=40') center / cover no-repeat;
+      opacity: 0.07;
+    }
+    .chapter-bar-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .bar-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: end;
+      margin-bottom: 4rem;
+    }
+    .bar-header .section-label { color: var(--accent-lt); }
+    .bar-header .section-label::before { background: var(--accent-lt); }
+    .bar-header .narrative-heading { color: #fff; }
+    .bar-header .narrative-heading em { color: var(--accent-lt); }
+    .bar-header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+    .bar-hours {
+      text-align: right;
+    }
+    .bar-hours .lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .bar-hours .val {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.1rem;
+      color: var(--accent-lt);
+      letter-spacing: 0.06em;
+    }
+
+    .cocktail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+    .cocktail-card {
+      background: rgba(255,255,255,0.025);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .cocktail-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .cocktail-card:hover { background: rgba(161,98,7,0.06); }
+    .cocktail-card:hover::after { opacity: 1; }
+    .cocktail-num {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 0.75rem;
+      color: rgba(161,98,7,0.4);
+      letter-spacing: 0.15em;
+    }
+    .cocktail-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .cocktail-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.7;
+    }
+    .cocktail-price {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 0.95rem;
+      color: var(--accent-lt);
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .bar-wine-strip {
+      margin-top: 3rem;
+      padding: 1.75rem 2rem;
+      border: 1px solid rgba(161,98,7,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .bar-wine-strip p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.55);
+    }
+    .bar-wine-strip p strong { color: var(--accent-lt); font-style: normal; }
+    .bar-wine-strip .btn-ghost { padding: 0.7rem 1.8rem; font-size: 0.68rem; }
+
+    /* ─── CHAPTER — SPECIAL EXPERIENCES ─── */
+    .chapter-experiences {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--bg-alt);
+    }
+    .chapter-experiences-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .experiences-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: end;
+      margin-bottom: 3.5rem;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .exp-card:hover {
+      box-shadow: 0 16px 48px rgba(161,98,7,0.10);
+      transform: translateY(-4px);
+    }
+    .exp-card-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .exp-card:hover .exp-card-img { transform: scale(1.04); }
+    .exp-card-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+    .exp-tag {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .exp-title {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.1rem;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+    .exp-desc {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .exp-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .exp-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+    .exp-book-link {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      transition: color 0.2s;
+    }
+    .exp-book-link:hover { color: var(--accent); }
+
+    /* ─── CHAPTER — GALLERY ─── */
+    .chapter-gallery {
+      padding: var(--chapter-spacing) 2rem;
+      background: var(--bg);
+    }
+    .chapter-gallery-inner { max-width: 1140px; margin: 0 auto; }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 6px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,9,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ─── FLOATING CTA ─── */
+    .floating-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: flex-end;
+    }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1.2rem;
+      font-family: 'Karla', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 999px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.22);
+    }
+    .float-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.28); }
+    .float-btn-wa { background: #25D366; }
+    .float-btn-call { background: var(--accent); }
+    .float-btn svg { flex-shrink: 0; }
+    .float-label { display: none; }
+    @media (min-width: 600px) { .float-label { display: inline; } }
+
+    /* ─── RESPONSIVE — tablet (≤ 768px) ─── */
+    @media (max-width: 768px) {
+      :root { --chapter-spacing: 5rem; }
+
+      /* Nav */
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 0 1.5rem; }
+
+      /* Bar */
+      .cocktail-grid { grid-template-columns: 1fr; }
+      .bar-header { grid-template-columns: 1fr; gap: 2rem; }
+      .bar-header-right { align-items: flex-start; }
+      .bar-hours { text-align: left; }
+
+      /* Experiences */
+      .experiences-header { grid-template-columns: 1fr; gap: 2rem; }
+      .exp-grid { grid-template-columns: 1fr; }
+
+      /* Gallery */
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, 200px);
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+
+      /* Trust strip — wrap into 2-col grid on tablet */
+      .trust-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 2rem;
+        padding: 1.5rem;
+      }
+      .trust-sep { display: none; }
+
+      /* Hero text */
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-gold, .btn-ghost { width: 100%; max-width: 320px; text-align: center; }
+
+      /* About */
+      .chapter-about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-stack { height: 280px; }
+      .since-badge { width: 68px; height: 68px; }
+      .since-badge span:last-child { font-size: 1rem; }
+      .about-stats { gap: 1.5rem; }
+
+      /* Experience */
+      .chapter-experience-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .experience-gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .experience-gallery img:first-child { height: 180px; grid-row: span 1; }
+      .experience-gallery img:not(:first-child) { height: 180px; }
+
+      /* Menu */
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+      /* Booking form */
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Contact */
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+      /* Footer */
+      .footer-inner { flex-direction: column; gap: 0.75rem; }
+      .footer-meta { text-align: left; }
+    }
+
+    /* ─── RESPONSIVE — small phones (≤ 480px) ─── */
+    @media (max-width: 480px) {
+      :root { --chapter-spacing: 4rem; }
+
+      /* Nav logo sizing */
+      .nav-logo { font-size: 1.1rem; }
+
+      /* Trust strip — single column on small phones */
+      .trust-strip { grid-template-columns: 1fr; gap: 1rem; }
+
+      /* Hero */
+      .hero-content { padding: 0 1.25rem; }
+      .hero-tag { font-size: 0.6rem; }
+      .scroll-cue { display: none; }
+
+      /* About */
+      .about-image-stack { height: 220px; }
+      .about-img-main { width: 88%; height: 72%; }
+      .about-img-accent { width: 52%; height: 48%; }
+      .since-badge { width: 60px; height: 60px; }
+      .since-badge span:first-child { font-size: 0.48rem; }
+      .since-badge span:last-child { font-size: 0.9rem; }
+      .about-stats { flex-direction: column; gap: 1rem; }
+      .stat-num { font-size: 2rem; }
+
+      /* Experience gallery — stacked */
+      .experience-gallery { grid-template-columns: 1fr; }
+      .experience-gallery img { height: 200px !important; grid-row: auto !important; }
+
+      /* Menu tabs — scrollable with padding */
+      .menu-tabs { gap: 0; }
+      .tab-btn { padding: 0.65rem 1rem; font-size: 0.65rem; }
+
+      /* Booking */
+      .booking-header h2 { font-size: 1.75rem; }
+      .btn-book { font-size: 0.68rem; padding: 1rem; }
+
+      /* Reviews grid — single col */
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      /* Contact — single col */
+      .contact-grid { grid-template-columns: 1fr; }
+
+      /* Gallery small */
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, 160px);
+      }
+      /* Floating CTA */
+      .floating-cta { bottom: 1rem; right: 1rem; }
+      .float-btn { padding: 0.7rem 0.9rem; }
+
+      /* General padding reductions */
+      .chapter-about,
+      .chapter-experience,
+      .chapter-bar,
+      .chapter-experiences,
+      .chapter-gallery,
+      .chapter-menu,
+      .chapter-reviews,
+      .chapter-booking,
+      .chapter-contact { padding-left: 1.25rem; padding-right: 1.25rem; }
+      footer { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Κυκλ<span>ά</span>δες</a>
+  <ul class="nav-links">
+    <li><a href="#about"       data-i18n="nav-story">Ιστορία</a></li>
+    <li><a href="#bar"         data-i18n="nav-bar">Μπαρ</a></li>
+    <li><a href="#menu"        data-i18n="nav-menu">Μενού</a></li>
+    <li><a href="#experiences" data-i18n="nav-exp">Εμπειρίες</a></li>
+    <li><a href="#gallery"     data-i18n="nav-gallery">Gallery</a></li>
+    <li><a href="#contact"     data-i18n="nav-contact">Επικοινωνία</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta" data-i18n="nav-cta">Κλείστε Τραπέζι</a>
+  <button class="lang-toggle" id="lang-toggle" onclick="toggleLang()">EN</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-overlay" id="mobile-overlay">
+  <a href="#about"       onclick="closeMobile()" data-i18n="nav-story">Ιστορία</a>
+  <a href="#bar"         onclick="closeMobile()" data-i18n="nav-bar">Μπαρ</a>
+  <a href="#menu"        onclick="closeMobile()" data-i18n="nav-menu">Μενού</a>
+  <a href="#experiences" onclick="closeMobile()" data-i18n="nav-exp">Εμπειρίες</a>
+  <a href="#gallery"     onclick="closeMobile()" data-i18n="nav-gallery">Gallery</a>
+  <a href="#booking"     onclick="closeMobile()" data-i18n="nav-cta">Κράτηση</a>
+  <a href="#contact"     onclick="closeMobile()" data-i18n="nav-contact">Επικοινωνία</a>
+</div>
+
+<!-- ═══ CHAPTER 0 — INTRO HOOK ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero-tag">Μύκονος, Ελλάδα</div>
+    <h1 class="hero-title">Κυκλάδες</h1>
+    <p class="hero-subtitle" data-i18n="hero-subtitle">Αυθεντική ελληνική κουζίνα · Φρέσκα θαλασσινά · Θέα Αιγαίου</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-gold"  data-i18n="hero-btn-primary">Κλείστε Τραπέζι Online</a>
+      <a href="#menu"    class="btn-ghost" data-i18n="hero-btn-secondary">Ανακαλύψτε το Μενού</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Discover</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP (Trust & Authority style — badge-height: 48px) -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1l1.8 5.4H15l-4.6 3.3 1.8 5.3L8 12l-4.2 3 1.8-5.3L1 6.4h5.2L8 1z" fill="#CA8A04"/>
+      </svg>
+    </div>
+    <div>
+      <p>TripAdvisor</p>
+      <strong>Travelers' Choice 2025</strong>
+    </div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="6" stroke="#CA8A04" stroke-width="1.2"/>
+        <path d="M5.5 8l2 2 3-3" stroke="#CA8A04" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <p>Google Reviews</p>
+      <strong data-i18n="trust-reviews">4.9 ★ · 847 Κριτικές</strong>
+    </div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="4" width="12" height="9" rx="1" stroke="#CA8A04" stroke-width="1.2"/>
+        <path d="M5 4V3a3 3 0 016 0v1" stroke="#CA8A04" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div>
+      <p data-i18n="trust-since-lbl">Παράδοση από το</p>
+      <strong data-i18n="trust-since-val">1987 · 38 Χρόνια</strong>
+    </div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="5.5" stroke="#CA8A04" stroke-width="1.2"/>
+        <path d="M8 4.5v3.5l2.5 1.5" stroke="#CA8A04" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <p data-i18n="trust-hours-lbl">Ώρες Λειτουργίας</p>
+      <strong data-i18n="trust-hours-val">13:00 – 23:00 · Καθημερινά</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHAPTER 1 — PROBLEM / OUR STORY ═══ -->
+<section id="about" class="chapter-about">
+  <div class="chapter-about-inner">
+    <div class="about-text-block">
+      <div class="section-label reveal" data-i18n="about-label">Η Ιστορία Μας</div>
+      <h2 class="narrative-heading reveal" data-i18n-html="about-heading">Γεύσεις που<br><em>ταξιδεύουν</em><br>στον χρόνο</h2>
+      <p class="body-text reveal" data-i18n="about-p1">Το εστιατόριο Κυκλάδες ιδρύθηκε το 1987 από την οικογένεια Παπαδόπουλου με ένα απλό όραμα: να φέρνει στο τραπέζι τις αυθεντικές γεύσεις της Ελλάδας με φρέσκα υλικά απευθείας από τοπικούς παραγωγούς και τους ψαράδες του νησιού.</p>
+      <p class="body-text reveal" data-i18n="about-p2">Κάθε πιάτο φτιάχνεται με σεβασμό στη παράδοση και αγάπη για την πρώτη ύλη. Η απλότητα είναι η μεγαλύτερη πολυτέλειά μας.</p>
+      <div class="about-stats">
+        <div class="reveal">
+          <div class="stat-num">38</div>
+          <div class="stat-lbl" data-i18n="stat-years">Χρόνια Εμπειρίας</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-lbl">Google Rating</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-num">847</div>
+          <div class="stat-lbl" data-i18n="stat-reviews">Κριτικές</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-stack">
+      <img class="about-img-main reveal-right"
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80"
+        alt="Εστιατόριο Κυκλάδες" />
+      <img class="about-img-accent reveal-left"
+        src="https://images.unsplash.com/photo-1565299715199-866c917206bb?w=500&q=80"
+        alt="Φρέσκα ψάρια" />
+      <div class="since-badge reveal">
+        <span>Since</span>
+        <span>1987</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER 2 — JOURNEY / EXPERIENCE ═══ -->
+<section id="experience" class="chapter-experience">
+  <div class="chapter-experience-inner">
+    <div class="experience-text reveal-left">
+      <div class="section-label" data-i18n="exp-label">Η Εμπειρία</div>
+      <h2 class="narrative-heading" data-i18n-html="exp-heading">Κάθε βραδιά<br>μια <em>ιστορία</em></h2>
+      <p class="body-text" style="margin-top:1.5rem" data-i18n="exp-body">Απολαύστε τη θέα του Αιγαίου, την αρωματιά της θάλασσας και γεύσεις που φτιάχτηκαν με αγάπη — σε ένα περιβάλλον που συνδυάζει ελληνική ζεστασιά με σύγχρονη κομψότητα.</p>
+      <ul class="features">
+        <li class="feature-item reveal"><span class="feature-dot"></span><span data-i18n="feat-1">Ταράτσα με θέα στη θάλασσα</span></li>
+        <li class="feature-item reveal"><span class="feature-dot"></span><span data-i18n="feat-2">Ζωντανή μουσική Παρασκευή &amp; Σάββατο</span></li>
+        <li class="feature-item reveal"><span class="feature-dot"></span><span data-i18n="feat-3">Private dining για ειδικές εκδηλώσεις</span></li>
+        <li class="feature-item reveal"><span class="feature-dot"></span><span data-i18n="feat-4">Εκτεταμένη κάβα ελληνικών κρασιών</span></li>
+        <li class="feature-item reveal"><span class="feature-dot"></span><span data-i18n="feat-5">Gluten-free &amp; vegan επιλογές</span></li>
+      </ul>
+    </div>
+    <div class="experience-gallery reveal-right">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Θέα εστιατορίου" />
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Πιάτο" />
+      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&q=80" alt="Εσωτερικός χώρος" />
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER — BAR ═══ -->
+<section id="bar" class="chapter-bar">
+  <div class="chapter-bar-inner">
+    <div class="bar-header">
+      <div>
+        <div class="section-label reveal" data-i18n="bar-label">Το Μπαρ μας</div>
+        <h2 class="narrative-heading reveal" data-i18n-html="bar-heading">Cocktails &amp;<br><em>Κρασιά</em> του κόσμου</h2>
+      </div>
+      <div class="bar-header-right reveal">
+        <div class="bar-hours">
+          <span class="lbl" data-i18n="bar-hours-lbl">Bar Hours</span>
+          <span class="val">19:00 — 02:00</span>
+        </div>
+        <a href="#booking" class="btn-ghost" data-i18n="bar-cta">Κράτηση για Cocktails</a>
+      </div>
+    </div>
+
+    <div class="cocktail-grid">
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">01</span>
+        <span class="cocktail-name">Aegean Mule</span>
+        <p class="cocktail-desc">Mastiha liqueur, ginger beer, fresh lime, cucumber ribbons. A refreshing taste of the Aegean summer.</p>
+        <span class="cocktail-price">€ 12</span>
+      </div>
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">02</span>
+        <span class="cocktail-name">Santorini Spritz</span>
+        <p class="cocktail-desc">Assyrtiko wine, Aperol, sparkling water, orange zest &amp; Naxian thyme honey. Light, floral, iconic.</p>
+        <span class="cocktail-price">€ 14</span>
+      </div>
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">03</span>
+        <span class="cocktail-name">Cyclades Negroni</span>
+        <p class="cocktail-desc">Tsipouro, sweet vermouth, Campari, smoked sea salt rim. A bold Greek twist on a timeless classic.</p>
+        <span class="cocktail-price">€ 15</span>
+      </div>
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">04</span>
+        <span class="cocktail-name">Olive Garden Martini</span>
+        <p class="cocktail-desc">Vodka, dry vermouth, olive oil wash, Kalamata olive. Clean, briny, unforgettable.</p>
+        <span class="cocktail-price">€ 14</span>
+      </div>
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">05</span>
+        <span class="cocktail-name">Honey &amp; Thyme Sour</span>
+        <p class="cocktail-desc">Metaxa 7★, lemon juice, Hymettus honey syrup, fresh thyme, egg white foam.</p>
+        <span class="cocktail-price">€ 13</span>
+      </div>
+      <div class="cocktail-card reveal">
+        <span class="cocktail-num">06</span>
+        <span class="cocktail-name">Island Old Fashioned</span>
+        <p class="cocktail-desc">Aged tsipouro, fig bitters, brown sugar, one large ice cube. Simple, warm, Greek.</p>
+        <span class="cocktail-price">€ 16</span>
+      </div>
+    </div>
+
+    <div class="bar-wine-strip reveal">
+      <p data-i18n-html="bar-wine-text">Εκτεταμένη κάβα με <strong>80+ ετικέτες</strong> ελληνικών &amp; διεθνών οίνων — Assyrtiko, Xinomavro, Agiorgitiko &amp; πολλά άλλα.</p>
+      <a href="#experiences" class="btn-ghost" data-i18n-html="bar-wine-cta">Γευσιγνωσία Κρασιού &amp; Τυριών →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER 3 — SOLUTION / MENU ═══ -->
+<section id="menu" class="chapter-menu">
+  <div class="chapter-menu-inner">
+    <div class="menu-header">
+      <div>
+        <div class="section-label reveal" data-i18n="menu-label">Τι Σερβίρουμε</div>
+        <h2 class="display-heading reveal" data-i18n="menu-heading">Το Μενού μας</h2>
+      </div>
+      <div class="qr-widget reveal">
+        <div class="qr-box">
+          <svg viewBox="0 0 44 44" width="34" height="34">
+            <rect x="4" y="4" width="14" height="14" rx="1" fill="none" stroke="#CA8A04" stroke-width="1.5"/>
+            <rect x="7" y="7" width="8" height="8" fill="#CA8A04"/>
+            <rect x="26" y="4" width="14" height="14" rx="1" fill="none" stroke="#CA8A04" stroke-width="1.5"/>
+            <rect x="29" y="7" width="8" height="8" fill="#CA8A04"/>
+            <rect x="4" y="26" width="14" height="14" rx="1" fill="none" stroke="#CA8A04" stroke-width="1.5"/>
+            <rect x="7" y="29" width="8" height="8" fill="#CA8A04"/>
+            <rect x="26" y="26" width="4" height="4" fill="#CA8A04"/>
+            <rect x="32" y="26" width="4" height="4" fill="#CA8A04"/>
+            <rect x="26" y="32" width="4" height="4" fill="#CA8A04"/>
+            <rect x="36" y="32" width="4" height="4" fill="#CA8A04"/>
+            <rect x="32" y="38" width="8" height="2" fill="#CA8A04"/>
+          </svg>
+        </div>
+        <div class="qr-text">
+          <strong data-i18n="qr-title">Ψηφιακό Μενού</strong>
+          <span data-i18n-html="qr-sub">Σαρώστε για πλήρες μενού &amp; αλλεργιογόνα</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-tabs reveal" id="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('starters',this)" data-i18n="tab-starters">Ορεκτικά</button>
+      <button class="tab-btn"        onclick="showTab('mains',this)"    data-i18n="tab-mains">Κυρίως Πιάτα</button>
+      <button class="tab-btn"        onclick="showTab('desserts',this)" data-i18n="tab-desserts">Επιδόρπια</button>
+    </div>
+
+    <div id="tab-starters" class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-tzatziki">Τζατζίκι</span>
+          <span class="menu-item-price">€ 6</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-tzatziki-desc">Παραδοσιακό γιαούρτι με σκόρδο, αγγούρι και φρέσκο άνηθο από τον κήπο μας.</p>
+        <span class="menu-tag">Vegetarian</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-saganaki">Σαγανάκι Θαλασσινά</span>
+          <span class="menu-item-price">€ 14</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-saganaki-desc">Γαρίδες, μύδια και καλαμαράκια με σάλτσα ντομάτας, κρόκο Κοζάνης και φέτα.</p>
+        <span class="menu-tag">Chef's Choice</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-octopus">Χταπόδι στη Σχάρα</span>
+          <span class="menu-item-price">€ 16</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-octopus-desc">Ψητό χταπόδι με ελαιόλαδο Κρήτης, λεμόνι και καπαρόφυλλα Σαντορίνης.</p>
+        <span class="menu-tag">Signature</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-dolmades">Ντολμαδάκια</span>
+          <span class="menu-item-price">€ 9</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-dolmades-desc">Σπιτικά ντολμαδάκια με ρύζι, δυόσμο και κλασική σάλτσα αυγολέμονο.</p>
+        <span class="menu-tag">Homemade</span>
+      </div>
+    </div>
+
+    <div id="tab-mains" class="menu-grid" style="display:none">
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-lobster">Αστακομακαρονάδα</span>
+          <span class="menu-item-price">€ 38</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-lobster-desc">Φρέσκος αστακός Αιγαίου με σπαγκέτι, σάλτσα ντομάτας και άρωμα κονιάκ.</p>
+        <span class="menu-tag">Signature</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-fish">Ψάρι της Ημέρας</span>
+          <span class="menu-item-price" data-i18n="mi-fish-price">κατά βάρος</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-fish-desc">Φρέσκο ψάρι απευθείας από τον τοπικό ψαρά, ψητό στα κάρβουνα με λαδολέμονο.</p>
+        <span class="menu-tag">Daily Fresh</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-lamb">Αρνί στη Λαδόκολλα</span>
+          <span class="menu-item-price">€ 24</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-lamb-desc">Αρνί με πατάτες, δενδρολίβανο και λεμόνι, αργοψημένο για 4 ώρες.</p>
+        <span class="menu-tag">Chef's Choice</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-moussaka">Μουσακάς</span>
+          <span class="menu-item-price">€ 18</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-moussaka-desc">Κλασικός μουσακάς με μελιτζάνα, κιμά και κρέμα μπεσαμέλ σπιτικής συνταγής.</p>
+        <span class="menu-tag">Traditional</span>
+      </div>
+    </div>
+
+    <div id="tab-desserts" class="menu-grid" style="display:none">
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-galaktob">Γαλακτομπούρεκο</span>
+          <span class="menu-item-price">€ 7</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-galaktob-desc">Σπιτικό γαλακτομπούρεκο με σιρόπι πορτοκαλιού και βανίλια Βουρβόνης.</p>
+        <span class="menu-tag">Homemade</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-loukoum">Λουκουμάδες</span>
+          <span class="menu-item-price">€ 6</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-loukoum-desc">Ζεστοί λουκουμάδες με θυμαρίσιο μέλι Υμηττού, κανέλα Κεϋλάνης και σουσάμι.</p>
+        <span class="menu-tag">Crowd Favourite</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-kataifi">Κρέμα Καταϊφιού</span>
+          <span class="menu-item-price">€ 8</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-kataifi-desc">Καταϊφι με κρέμα μαστίχας Χίου και caramelized φυστίκια Αιγίνης.</p>
+        <span class="menu-tag">Signature</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-row">
+          <span class="menu-item-name" data-i18n="mi-pagoto">Παγωτό Χαλβάς</span>
+          <span class="menu-item-price">€ 6</span>
+        </div>
+        <p class="menu-item-desc" data-i18n="mi-pagoto-desc">Σπιτικό παγωτό βανίλιας με τριμμένο χαλβά σουσαμιού και μέλι θύμαρι.</p>
+        <span class="menu-tag">Homemade</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER — SPECIAL EXPERIENCES ═══ -->
+<section id="experiences" class="chapter-experiences">
+  <div class="chapter-experiences-inner">
+    <div class="experiences-header">
+      <div>
+        <div class="section-label reveal" data-i18n="exps-label">Μοναδικές Εμπειρίες</div>
+        <h2 class="display-heading reveal" data-i18n-html="exps-heading">Πέρα από<br>το γεύμα</h2>
+      </div>
+      <p class="body-text reveal" style="align-self:end" data-i18n="exps-body">Κλείστε μια από τις curated εμπειρίες μας — ιδανικές για ζευγάρια, ομάδες ή ειδικές περιστάσεις.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=700&q=80" alt="Wine & Cheese Tasting" />
+        <div class="exp-card-body">
+          <span class="exp-tag" data-i18n="exp1-tag">Γευσιγνωσία</span>
+          <span class="exp-title">Wine &amp; Cheese Tasting</span>
+          <p class="exp-desc" data-i18n="exp1-desc">Ταξίδι μέσα από 6 ελληνικά κρασιά σε συνδυασμό με τυριά Νάξου, Κρήτης και Μετσόβου — με καθοδήγηση sommelier.</p>
+          <div class="exp-footer">
+            <span class="exp-price" data-i18n="exp1-price">€ 45 / άτομο</span>
+            <a href="#booking" class="exp-book-link" data-i18n="exp1-link">Κλείστε θέση</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Private Dining" />
+        <div class="exp-card-body">
+          <span class="exp-tag" data-i18n="exp2-tag">Ιδιωτικό Δείπνο</span>
+          <span class="exp-title">Private Dining</span>
+          <p class="exp-desc" data-i18n="exp2-desc">Αποκλειστική χρήση της βεράντας μας για 6–20 άτομα. Προσαρμοσμένο μενού, διακόσμηση και live μουσική.</p>
+          <div class="exp-footer">
+            <span class="exp-price" data-i18n="exp2-price">Κατόπιν συνεννόησης</span>
+            <a href="#booking" class="exp-book-link" data-i18n="exp2-link">Πληροφορίες</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80" alt="Sunset Table" />
+        <div class="exp-card-body">
+          <span class="exp-tag" data-i18n="exp3-tag">Romantic</span>
+          <span class="exp-title">Sunset Table for Two</span>
+          <p class="exp-desc" data-i18n="exp3-desc">Το πιο ζητούμενο τραπέζι μας — θέα ηλιοβασιλέματος, σαμπάνια, λουλούδια και ειδικό degustation menu.</p>
+          <div class="exp-footer">
+            <span class="exp-price" data-i18n="exp3-price">€ 120 / ζευγάρι</span>
+            <a href="#booking" class="exp-book-link" data-i18n="exp3-link">Κλείστε θέση</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <img class="exp-card-img" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="Cooking Class" />
+        <div class="exp-card-body">
+          <span class="exp-tag" data-i18n="exp4-tag">Μαθήματα Μαγειρικής</span>
+          <span class="exp-title">Greek Cooking Masterclass</span>
+          <p class="exp-desc" data-i18n-html="exp4-desc">Μάθετε να φτιάχνετε αυθεντικά ελληνικά πιάτα με τον chef μας. Περιλαμβάνει υλικά, recipe cards &amp; γεύμα.</p>
+          <div class="exp-footer">
+            <span class="exp-price" data-i18n="exp4-price">€ 65 / άτομο</span>
+            <a href="#booking" class="exp-book-link" data-i18n="exp4-link">Κλείστε θέση</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER 4 — TAILORED TESTIMONIALS ═══ -->
+<section class="chapter-reviews">
+  <div class="chapter-reviews-inner">
+    <div class="reviews-header">
+      <div class="section-label reveal" style="justify-content:center" data-i18n="rev-label">Εμπειρίες Επισκεπτών</div>
+      <h2 class="narrative-heading reveal" style="color:var(--primary)" data-i18n-html="rev-heading">Τι λένε<br>οι <em>επισκέπτες</em> μας</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+        </div>
+        <blockquote class="review-quote">"The most authentic Greek dining experience I've ever had. The octopus was grilled to perfection and the sunset view is unforgettable."</blockquote>
+        <div class="review-author">Sarah M.</div>
+        <div class="review-source">London, UK · Google Review</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+        </div>
+        <blockquote class="review-quote">«Το καλύτερο εστιατόριο της Μυκόνου. Τα θαλασσινά ήταν απίστευτα φρέσκα και η εξυπηρέτηση άψογη. Θα επιστρέψουμε σίγουρα!»</blockquote>
+        <div class="review-author">Νίκος Κ.</div>
+        <div class="review-source">Αθήνα · TripAdvisor</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+          <svg viewBox="0 0 12 12"><path d="M6 1l1.2 3.7H11L8 6.9l1.2 3.7L6 8.5l-3.2 2.1 1.2-3.7L1 4.7h3.8L6 1z"/></svg>
+        </div>
+        <blockquote class="review-quote">"Wir haben hier unsere Flitterwochen gefeiert. Das Essen war fantastisch und das Team hat alles perfekt organisiert. Ein unvergesslicher Abend."</blockquote>
+        <div class="review-author">Klaus &amp; Maria H.</div>
+        <div class="review-source">München · Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery" class="chapter-gallery">
+  <div class="chapter-gallery-inner">
+    <div class="gallery-header">
+      <div class="section-label reveal" style="justify-content:center" data-i18n="gal-label">Φωτογραφίες</div>
+      <h2 class="display-heading reveal">Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=900&q=80" alt="Εξωτερικός χώρος" />
+        <div class="gallery-overlay"><span data-i18n="gal-1">Η αυλή μας</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Πιάτο chef" />
+        <div class="gallery-overlay"><span data-i18n="gal-2">Chef's plate</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80" alt="Bar" />
+        <div class="gallery-overlay"><span data-i18n="gal-3">Το Μπαρ μας</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1565299715199-866c917206bb?w=800&q=80" alt="Θαλασσινά" />
+        <div class="gallery-overlay"><span data-i18n="gal-4">Φρέσκα θαλασσινά</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" alt="Κρασί" />
+        <div class="gallery-overlay"><span data-i18n="gal-5">Κάβα κρασιών</span></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Θέα" />
+        <div class="gallery-overlay"><span data-i18n="gal-6">Θέα Αιγαίου</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER 5 — CLIMAX CTA / BOOKING ═══ -->
+<section id="booking" class="chapter-booking">
+  <div class="booking-inner">
+    <div class="booking-header reveal">
+      <div class="section-label" data-i18n="book-label">Online Κρατήσεις</div>
+      <h2 data-i18n="book-heading">Κλείστε το Τραπέζι σας</h2>
+      <p data-i18n="book-sub">Διαθέσιμο 24/7 · Επιβεβαίωση SMS εντός 10 λεπτών · Δωρεάν ακύρωση έως 2 ώρες πριν</p>
+    </div>
+
+    <form class="booking-form reveal" id="booking-form" onsubmit="submitBooking(event)" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="lbl-date">Ημερομηνία</label>
+          <input type="date" id="b-date" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl-time">Ώρα</label>
+          <select id="b-time" required>
+            <option value="" data-i18n="opt-time">Επιλέξτε ώρα</option>
+            <option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option>
+            <option>15:00</option><option>19:00</option><option>19:30</option><option>20:00</option>
+            <option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lbl-guests">Αριθμός Ατόμων</label>
+        <select id="b-guests" required>
+          <option value="" data-i18n="opt-guests">Πόσα άτομα;</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7–10</option><option>10+</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="lbl-name">Ονοματεπώνυμο</label>
+          <input type="text" id="b-name" required placeholder="Γιάννης Παπαδόπουλος" data-i18n-placeholder="name-placeholder" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl-phone">Τηλέφωνο</label>
+          <input type="tel" id="b-phone" required placeholder="+30 69X XXX XXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lbl-notes">Σχόλια (προαιρετικό)</label>
+        <textarea id="b-notes" rows="3" placeholder="π.χ. γενέθλια, αλλεργίες, τραπέζι στη βεράντα..." data-i18n-placeholder="notes-placeholder"></textarea>
+      </div>
+      <button type="submit" class="btn-book" data-i18n="btn-book">Επιβεβαίωση Κράτησης</button>
+      <p class="form-note" data-i18n="form-note">Τα δεδομένα σας χρησιμοποιούνται αποκλειστικά για την επιβεβαίωση κράτησης.</p>
+    </form>
+
+    <div id="booking-success">
+      <div class="success-check">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M4.5 11l5 5L17.5 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 data-i18n="success-title">Καταχωρήθηκε!</h3>
+      <p data-i18n="success-text">Θα επικοινωνήσουμε μαζί σας σύντομα για επιβεβαίωση.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="chapter-contact">
+  <div class="chapter-contact-inner">
+    <div class="section-label reveal" data-i18n="ct-label">Βρείτε Μας</div>
+    <h2 class="display-heading reveal" data-i18n="ct-heading">Επικοινωνία</h2>
+    <div class="contact-grid">
+      <div class="contact-block reveal">
+        <div class="contact-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1.5C6 1.5 3.5 4 3.5 7c0 4.5 5.5 9.5 5.5 9.5S14.5 11.5 14.5 7C14.5 4 12 1.5 9 1.5zm0 7a2 2 0 110-4 2 2 0 010 4z" fill="#A16207"/>
+          </svg>
+        </div>
+        <h4 data-i18n="ct-addr-h">Διεύθυνση</h4>
+        <p>Παραλιακή Λεωφόρος 42<br>Μύκονος, 84600</p>
+      </div>
+      <div class="contact-block reveal">
+        <div class="contact-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="6.5" stroke="#A16207" stroke-width="1.3"/>
+            <path d="M9 4.5V9l3 2" stroke="#A16207" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4 data-i18n="ct-hours-h">Ώρες Λειτουργίας</h4>
+        <p data-i18n-html="ct-hours-v">Καθημερινά<br>13:00 – 15:30 &amp; 19:00 – 23:00</p>
+      </div>
+      <div class="contact-block reveal">
+        <div class="contact-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 3h12a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="#A16207" stroke-width="1.3"/>
+            <path d="M2 4.5l7 5.5 7-5.5" stroke="#A16207" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <h4 data-i18n="ct-email-h">Email</h4>
+        <p><a href="mailto:info@kyklades-restaurant.gr">info@kyklades-restaurant.gr</a></p>
+      </div>
+      <div class="contact-block reveal">
+        <div class="contact-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 3.5A1.5 1.5 0 014.5 2h1.8l1.5 3.5-1.5 1A9 9 0 0010 10l1-1.5 3.5 1.5V12a1.5 1.5 0 01-1.5 1.5C7 13.5 3 9.5 3 3.5z" stroke="#A16207" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <h4 data-i18n="ct-phone-h">Τηλέφωνο</h4>
+        <p><a href="tel:+302289012345">+30 22890 12345</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Κυκλ<span>ά</span>δες</div>
+    <div class="footer-meta">
+      © 2026 Εστιατόριο Κυκλάδες · Μύκονος, Ελλάδα<br>
+      Demo site by <a href="https://allwiseai.gr">AllWise AI</a> · Websites με online κράτηση για εστιατόρια
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta">
+  <a href="tel:+302289012345" class="float-btn float-btn-call">
+    <svg width="15" height="15" viewBox="0 0 18 18" fill="none">
+      <path d="M3 3.5A1.5 1.5 0 014.5 2h1.8l1.5 3.5-1.5 1A9 9 0 0010 10l1-1.5 3.5 1.5V12a1.5 1.5 0 01-1.5 1.5C7 13.5 3 9.5 3 3.5z" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+    <span class="float-label" data-i18n="float-call">Τηλέφωνο</span>
+  </a>
+  <a href="https://wa.me/302289012345" target="_blank" rel="noopener" class="float-btn float-btn-wa">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.555 4.112 1.524 5.84L.058 23.517a.5.5 0 00.61.647l5.84-1.524A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-4.98-1.363l-.357-.212-3.706.967.984-3.608-.232-.371A9.818 9.818 0 1112 21.818z"/>
+    </svg>
+    <span class="float-label">WhatsApp</span>
+  </a>
+</div>
+
+<script>
+  // Navbar scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMobile() {
+    document.getElementById('mobile-overlay').classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('mobile-overlay').classList.remove('open');
+  }
+
+  // Menu tabs
+  function showTab(tab, btn) {
+    ['starters','mains','desserts'].forEach(t => {
+      const el = document.getElementById('tab-' + t);
+      el.style.display = (t === tab) ? 'grid' : 'none';
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Booking
+  function submitBooking(e) {
+    e.preventDefault();
+    document.getElementById('booking-form').style.display = 'none';
+    document.getElementById('booking-success').style.display = 'block';
+  }
+
+  // Set min date to today
+  const dateInput = document.getElementById('b-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+
+  // ─── LANGUAGE TOGGLE ───
+  let currentLang = 'el';
+
+  const translations = {
+    el: {
+      'nav-story':'Ιστορία','nav-bar':'Μπαρ','nav-menu':'Μενού','nav-exp':'Εμπειρίες','nav-gallery':'Gallery','nav-contact':'Επικοινωνία','nav-cta':'Κλείστε Τραπέζι',
+      'hero-tag':'Μύκονος, Ελλάδα','hero-subtitle':'Αυθεντική ελληνική κουζίνα · Φρέσκα θαλασσινά · Θέα Αιγαίου','hero-btn-primary':'Κλείστε Τραπέζι Online','hero-btn-secondary':'Ανακαλύψτε το Μενού',
+      'trust-reviews':'4.9 ★ · 847 Κριτικές','trust-since-lbl':'Παράδοση από το','trust-since-val':'1987 · 38 Χρόνια','trust-hours-lbl':'Ώρες Λειτουργίας','trust-hours-val':'13:00 – 23:00 · Καθημερινά',
+      'about-label':'Η Ιστορία Μας','about-heading':'Γεύσεις που<br><em>ταξιδεύουν</em><br>στον χρόνο','about-p1':'Το εστιατόριο Κυκλάδες ιδρύθηκε το 1987 από την οικογένεια Παπαδόπουλου με ένα απλό όραμα: να φέρνει στο τραπέζι τις αυθεντικές γεύσεις της Ελλάδας με φρέσκα υλικά απευθείας από τοπικούς παραγωγούς και τους ψαράδες του νησιού.','about-p2':'Κάθε πιάτο φτιάχνεται με σεβασμό στη παράδοση και αγάπη για την πρώτη ύλη. Η απλότητα είναι η μεγαλύτερη πολυτέλειά μας.','stat-years':'Χρόνια Εμπειρίας','stat-reviews':'Κριτικές',
+      'exp-label':'Η Εμπειρία','exp-heading':'Κάθε βραδιά<br>μια <em>ιστορία</em>','exp-body':'Απολαύστε τη θέα του Αιγαίου, την αρωματιά της θάλασσας και γεύσεις που φτιάχτηκαν με αγάπη — σε ένα περιβάλλον που συνδυάζει ελληνική ζεστασιά με σύγχρονη κομψότητα.','feat-1':'Ταράτσα με θέα στη θάλασσα','feat-2':'Ζωντανή μουσική Παρασκευή & Σάββατο','feat-3':'Private dining για ειδικές εκδηλώσεις','feat-4':'Εκτεταμένη κάβα ελληνικών κρασιών','feat-5':'Gluten-free & vegan επιλογές',
+      'bar-label':'Το Μπαρ μας','bar-heading':'Cocktails &amp;<br><em>Κρασιά</em> του κόσμου','bar-hours-lbl':'Bar Hours','bar-cta':'Κράτηση για Cocktails','bar-wine-text':'Εκτεταμένη κάβα με <strong>80+ ετικέτες</strong> ελληνικών &amp; διεθνών οίνων — Assyrtiko, Xinomavro, Agiorgitiko &amp; πολλά άλλα.','bar-wine-cta':'Γευσιγνωσία Κρασιού &amp; Τυριών →',
+      'menu-label':'Τι Σερβίρουμε','menu-heading':'Το Μενού μας','qr-title':'Ψηφιακό Μενού','qr-sub':'Σαρώστε για πλήρες μενού &amp; αλλεργιογόνα','tab-starters':'Ορεκτικά','tab-mains':'Κυρίως Πιάτα','tab-desserts':'Επιδόρπια',
+      'mi-tzatziki':'Τζατζίκι','mi-tzatziki-desc':'Παραδοσιακό γιαούρτι με σκόρδο, αγγούρι και φρέσκο άνηθο από τον κήπο μας.','mi-saganaki':'Σαγανάκι Θαλασσινά','mi-saganaki-desc':'Γαρίδες, μύδια και καλαμαράκια με σάλτσα ντομάτας, κρόκο Κοζάνης και φέτα.','mi-octopus':'Χταπόδι στη Σχάρα','mi-octopus-desc':'Ψητό χταπόδι με ελαιόλαδο Κρήτης, λεμόνι και καπαρόφυλλα Σαντορίνης.','mi-dolmades':'Ντολμαδάκια','mi-dolmades-desc':'Σπιτικά ντολμαδάκια με ρύζι, δυόσμο και κλασική σάλτσα αυγολέμονο.',
+      'mi-lobster':'Αστακομακαρονάδα','mi-lobster-desc':'Φρέσκος αστακός Αιγαίου με σπαγκέτι, σάλτσα ντομάτας και άρωμα κονιάκ.','mi-fish':'Ψάρι της Ημέρας','mi-fish-price':'κατά βάρος','mi-fish-desc':'Φρέσκο ψάρι απευθείας από τον τοπικό ψαρά, ψητό στα κάρβουνα με λαδολέμονο.','mi-lamb':'Αρνί στη Λαδόκολλα','mi-lamb-desc':'Αρνί με πατάτες, δενδρολίβανο και λεμόνι, αργοψημένο για 4 ώρες.','mi-moussaka':'Μουσακάς','mi-moussaka-desc':'Κλασικός μουσακάς με μελιτζάνα, κιμά και κρέμα μπεσαμέλ σπιτικής συνταγής.',
+      'mi-galaktob':'Γαλακτομπούρεκο','mi-galaktob-desc':'Σπιτικό γαλακτομπούρεκο με σιρόπι πορτοκαλιού και βανίλια Βουρβόνης.','mi-loukoum':'Λουκουμάδες','mi-loukoum-desc':'Ζεστοί λουκουμάδες με θυμαρίσιο μέλι Υμηττού, κανέλα Κεϋλάνης και σουσάμι.','mi-kataifi':'Κρέμα Καταϊφιού','mi-kataifi-desc':'Καταϊφι με κρέμα μαστίχας Χίου και caramelized φυστίκια Αιγίνης.','mi-pagoto':'Παγωτό Χαλβάς','mi-pagoto-desc':'Σπιτικό παγωτό βανίλιας με τριμμένο χαλβά σουσαμιού και μέλι θύμαρι.',
+      'exps-label':'Μοναδικές Εμπειρίες','exps-heading':'Πέρα από<br>το γεύμα','exps-body':'Κλείστε μια από τις curated εμπειρίες μας — ιδανικές για ζευγάρια, ομάδες ή ειδικές περιστάσεις.',
+      'exp1-tag':'Γευσιγνωσία','exp1-desc':'Ταξίδι μέσα από 6 ελληνικά κρασιά σε συνδυασμό με τυριά Νάξου, Κρήτης και Μετσόβου — με καθοδήγηση sommelier.','exp1-price':'€ 45 / άτομο','exp1-link':'Κλείστε θέση','exp2-tag':'Ιδιωτικό Δείπνο','exp2-desc':'Αποκλειστική χρήση της βεράντας μας για 6–20 άτομα. Προσαρμοσμένο μενού, διακόσμηση και live μουσική.','exp2-price':'Κατόπιν συνεννόησης','exp2-link':'Πληροφορίες','exp3-tag':'Romantic','exp3-desc':'Το πιο ζητούμενο τραπέζι μας — θέα ηλιοβασιλέματος, σαμπάνια, λουλούδια και ειδικό degustation menu.','exp3-price':'€ 120 / ζευγάρι','exp3-link':'Κλείστε θέση','exp4-tag':'Μαθήματα Μαγειρικής','exp4-desc':'Μάθετε να φτιάχνετε αυθεντικά ελληνικά πιάτα με τον chef μας. Περιλαμβάνει υλικά, recipe cards &amp; γεύμα.','exp4-price':'€ 65 / άτομο','exp4-link':'Κλείστε θέση',
+      'gal-label':'Φωτογραφίες','gal-1':'Η αυλή μας','gal-2':"Chef's plate",'gal-3':'Το Μπαρ μας','gal-4':'Φρέσκα θαλασσινά','gal-5':'Κάβα κρασιών','gal-6':'Θέα Αιγαίου',
+      'rev-label':'Εμπειρίες Επισκεπτών','rev-heading':'Τι λένε<br>οι <em>επισκέπτες</em> μας',
+      'book-label':'Online Κρατήσεις','book-heading':'Κλείστε το Τραπέζι σας','book-sub':'Διαθέσιμο 24/7 · Επιβεβαίωση SMS εντός 10 λεπτών · Δωρεάν ακύρωση έως 2 ώρες πριν','lbl-date':'Ημερομηνία','lbl-time':'Ώρα','lbl-guests':'Αριθμός Ατόμων','opt-time':'Επιλέξτε ώρα','opt-guests':'Πόσα άτομα;','lbl-name':'Ονοματεπώνυμο','lbl-phone':'Τηλέφωνο','lbl-notes':'Σχόλια (προαιρετικό)','notes-placeholder':'π.χ. γενέθλια, αλλεργίες, τραπέζι στη βεράντα...','name-placeholder':'Γιάννης Παπαδόπουλος','btn-book':'Επιβεβαίωση Κράτησης','form-note':'Τα δεδομένα σας χρησιμοποιούνται αποκλειστικά για την επιβεβαίωση κράτησης.','success-title':'Καταχωρήθηκε!','success-text':'Θα επικοινωνήσουμε μαζί σας σύντομα για επιβεβαίωση.',
+      'ct-label':'Βρείτε Μας','ct-heading':'Επικοινωνία','ct-addr-h':'Διεύθυνση','ct-hours-h':'Ώρες Λειτουργίας','ct-hours-v':'Καθημερινά<br>13:00 – 15:30 &amp; 19:00 – 23:00','ct-email-h':'Email','ct-phone-h':'Τηλέφωνο',
+      'float-call':'Τηλέφωνο'
+    },
+    en: {
+      'nav-story':'Our Story','nav-bar':'Bar','nav-menu':'Menu','nav-exp':'Experiences','nav-gallery':'Gallery','nav-contact':'Contact','nav-cta':'Reserve a Table',
+      'hero-tag':'Mykonos, Greece','hero-subtitle':'Authentic Greek cuisine · Fresh seafood · Aegean views','hero-btn-primary':'Reserve a Table Online','hero-btn-secondary':'Explore the Menu',
+      'trust-reviews':'4.9 ★ · 847 Reviews','trust-since-lbl':'Serving since','trust-since-val':'1987 · 38 Years','trust-hours-lbl':'Opening Hours','trust-hours-val':'1pm – 11pm · Daily',
+      'about-label':'Our Story','about-heading':'Flavours that<br><em>travel</em><br>through time','about-p1':"Kyklades was founded in 1987 by the Papadopoulos family with a simple vision: to bring authentic Greek flavours to the table, using fresh ingredients sourced directly from local producers and the island's fishermen.",'about-p2':'Every dish is made with respect for tradition and love for quality ingredients. Simplicity is our greatest luxury.','stat-years':'Years of Experience','stat-reviews':'Reviews',
+      'exp-label':'The Experience','exp-heading':'Every evening<br>a <em>story</em>','exp-body':'Enjoy the view of the Aegean, the scent of the sea and flavours crafted with love — in an atmosphere that blends Greek warmth with contemporary elegance.','feat-1':'Rooftop terrace with sea views','feat-2':'Live music on Fridays & Saturdays','feat-3':'Private dining for special events','feat-4':'Extensive Greek wine cellar','feat-5':'Gluten-free & vegan options',
+      'bar-label':'Our Bar','bar-heading':'Cocktails &amp;<br><em>Wines</em> of the world','bar-hours-lbl':'Bar Hours','bar-cta':'Book for Cocktails','bar-wine-text':'An extensive cellar of <strong>80+ labels</strong> of Greek &amp; international wines — Assyrtiko, Xinomavro, Agiorgitiko &amp; many more.','bar-wine-cta':'Wine &amp; Cheese Tasting →',
+      'menu-label':'What We Serve','menu-heading':'Our Menu','qr-title':'Digital Menu','qr-sub':'Scan for full menu &amp; allergens','tab-starters':'Starters','tab-mains':'Main Courses','tab-desserts':'Desserts',
+      'mi-tzatziki':'Tzatziki','mi-tzatziki-desc':'Traditional yoghurt with garlic, cucumber and fresh dill from our garden.','mi-saganaki':'Seafood Saganaki','mi-saganaki-desc':'Prawns, mussels and baby squid in tomato sauce with Kozani saffron and feta.','mi-octopus':'Grilled Octopus','mi-octopus-desc':'Chargrilled octopus with Cretan olive oil, lemon and Santorini capers.','mi-dolmades':'Dolmades','mi-dolmades-desc':'Homemade vine leaves stuffed with rice, mint and classic avgolemono sauce.',
+      'mi-lobster':'Lobster Pasta','mi-lobster-desc':'Fresh Aegean lobster with spaghetti, tomato sauce and a touch of cognac.','mi-fish':'Catch of the Day','mi-fish-price':'market price','mi-fish-desc':'Fresh fish from the local fisherman, grilled over charcoal with olive oil and lemon.','mi-lamb':'Slow-Roasted Lamb','mi-lamb-desc':'Lamb with potatoes, rosemary and lemon, slow-roasted for 4 hours.','mi-moussaka':'Moussaka','mi-moussaka-desc':'Classic moussaka with aubergine, minced meat and homemade béchamel.',
+      'mi-galaktob':'Galaktoboureko','mi-galaktob-desc':'Homemade custard pie with orange syrup and Bourbon vanilla.','mi-loukoum':'Loukoumades','mi-loukoum-desc':'Warm honey doughnuts with Hymettus thyme honey, Ceylon cinnamon and sesame.','mi-kataifi':'Kataifi Cream','mi-kataifi-desc':'Kataifi with Chios mastic cream and caramelized Aegina pistachios.','mi-pagoto':'Halva Ice Cream','mi-pagoto-desc':'Homemade vanilla ice cream with crumbled sesame halva and thyme honey.',
+      'exps-label':'Unique Experiences','exps-heading':'Beyond<br>the meal','exps-body':'Book one of our curated experiences — perfect for couples, groups or special occasions.',
+      'exp1-tag':'Tasting','exp1-desc':'A journey through 6 Greek wines paired with cheeses from Naxos, Crete and Metsovo — guided by our sommelier.','exp1-price':'€ 45 / person','exp1-link':'Book Now','exp2-tag':'Private Dining','exp2-desc':'Exclusive use of our terrace for 6–20 guests. Custom menu, décor and live music.','exp2-price':'Upon request','exp2-link':'Enquire','exp3-tag':'Romantic','exp3-desc':'Our most sought-after table — sunset views, champagne, flowers and a special degustation menu.','exp3-price':'€ 120 / couple','exp3-link':'Book Now','exp4-tag':'Cooking Class','exp4-desc':'Learn to make authentic Greek dishes with our chef. Includes ingredients, recipe cards &amp; dinner.','exp4-price':'€ 65 / person','exp4-link':'Book Now',
+      'gal-label':'Photos','gal-1':'Our courtyard','gal-2':"Chef's plate",'gal-3':'Our Bar','gal-4':'Fresh seafood','gal-5':'Wine cellar','gal-6':'Aegean views',
+      'rev-label':'Guest Experiences','rev-heading':'What our<br><em>guests</em> say',
+      'book-label':'Online Reservations','book-heading':'Reserve Your Table','book-sub':'Available 24/7 · SMS confirmation within 10 minutes · Free cancellation up to 2 hours before','lbl-date':'Date','lbl-time':'Time','lbl-guests':'Number of Guests','opt-time':'Select a time','opt-guests':'How many guests?','lbl-name':'Full Name','lbl-phone':'Phone','lbl-notes':'Special requests (optional)','notes-placeholder':'e.g. birthday, allergies, terrace table...','name-placeholder':'John Smith','btn-book':'Confirm Reservation','form-note':'Your details are used exclusively to confirm your reservation.','success-title':'Confirmed!','success-text':'We will be in touch shortly to confirm your booking.',
+      'ct-label':'Find Us','ct-heading':'Contact','ct-addr-h':'Address','ct-hours-h':'Opening Hours','ct-hours-v':'Daily<br>1:00pm – 3:30pm &amp; 7:00pm – 11:00pm','ct-email-h':'Email','ct-phone-h':'Phone',
+      'float-call':'Call Us'
+    }
+  };
+
+  const htmlKeys = new Set(['about-heading','exp-heading','bar-heading','bar-wine-text','bar-wine-cta','qr-sub','exps-heading','exp4-desc','rev-heading','ct-hours-v']);
+
+  function applyLang(lang) {
+    const t = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      if (t[key] !== undefined) el.placeholder = t[key];
+    });
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'el' ? 'en' : 'el';
+    const btn = document.getElementById('lang-toggle');
+    btn.textContent = currentLang === 'el' ? 'EN' : 'ΕΛ';
+    btn.classList.toggle('en-active', currentLang === 'en');
+    document.documentElement.lang = currentLang === 'el' ? 'el' : 'en';
+    applyLang(currentLang);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Scroll-triggered storytelling reveals (Intersection Observer)
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 90);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
